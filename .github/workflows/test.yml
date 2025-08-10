@@ -1,0 +1,21 @@
+name: test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'default_metrics_asgi/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+  pull_request:
+    types: [opened, reopened]
+    branches:
+      - '**'
+
+jobs:
+  test:
+    uses: ./.github/workflows/reusable-test.yml
+    with:
+      ref: ${{ github.ref }}
